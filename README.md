@@ -48,25 +48,18 @@ angry-birds-android17-ports/
 
 ## Credits & Acknowledgements
 
-This project builds on the incredible work of open-source developers and the Angry Birds preservation community:
+This project builds on the awesome work of open-source developers and the reverse-engineering, preservation, and modding communities:
 
 * **[ZailoxTT/ZettaBridge](https://github.com/ZailoxTT/ZettaBridge)** — ARM32→ARM64 Android translation layer (including community PRs for OpenSL ES audio, `ANativeActivity_finish`, `PluginContext`, and `AAsset_getBuffer` lifecycle) that makes running 32-bit native games like *Angry Birds Go!* on 64-bit-only Android 15–17 devices possible.
 * **[MerryMage/dynarmic](https://github.com/MerryMage/dynarmic)** — ARM dynamic recompiler powering ZettaBridge's CPU translation.
 * **[LSPosed/AndroidHiddenApiBypass](https://github.com/LSPosed/AndroidHiddenApiBypass)** — hidden API bypass used by the ZettaBridge launcher.
-* **[jooapa/Angry_Birds_Decompilation](https://github.com/jooapa/Angry_Birds_Decompilation)** — classic Angry Birds reverse-engineering and decompilation reference.
-* **Angry Birds Epic (`3.0.1` decompilation) & Angry Birds Go! Nitro communities** — for game preservation work and inspiration behind the offline F2P balance and 60 FPS patches.
-
----
-
-## Credits & Acknowledgments
-
-This project builds on the awesome work of the reverse-engineering, preservation, and modding communities:
-
 * **Angry Birds Epic 3.0.1 Decomp Contributors & Angry Birds Epic Central Community** — for the Unity 6 `3.0.1` decompilation project and foundational offline patches (`LocalAssets`, `AssetsServiceLocalImpl`, `AdServiceLocalImpl`, `LockToScreenSize`, `BuildAssetBundles`).
+* **Angry Birds Go! Nitro community** — inspiration behind the 60 FPS unlock, increased energy cap, and fair offline F2P balance.
+* **[jooapa/Angry_Birds_Decompilation](https://github.com/jooapa/Angry_Birds_Decompilation)** — classic Angry Birds reverse-engineering and decompilation reference.
 * **[AssetRipper](https://github.com/AssetRipper/AssetRipper)** — Unity asset extraction and `AssetRipperPatches` tooling.
 * **[morluto/rea](https://github.com/morluto/rea)** (*Reverse Engineer Anything*) — reverse-engineering analysis toolkit used during APK/binary investigation.
 * **[Apktool](https://github.com/iBotPeaches/Apktool)** & **[JADX](https://github.com/skylot/jadx)** — Android APK resource & DEX inspection tools.
-* **Rovio Entertainment & Chimera Entertainment** — original creators of *Angry Birds Epic*.
+* **Rovio Entertainment, Chimera Entertainment & Exient** — original creators of *Angry Birds Epic* and *Angry Birds Go!*.
 
 ---
 
