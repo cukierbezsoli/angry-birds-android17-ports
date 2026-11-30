@@ -4,12 +4,23 @@ Native **64-bit (`arm64-v8a`)**, **16 KB page-size aligned**, **offline & pay-to
 
 ---
 
+## Quick Download (Android APK)
+
+Don't know how GitHub works? Just tap a link below on your phone to download the ready-to-install APK:
+
+* **[Download Angry Birds Epic (`3.0.1` — `v1.0`, ~209 MB)](https://github.com/cukierbezsoli/angry-birds-android17-ports/releases/download/epic-v1.0/AngryBirdsEpic-Android17-arm64-v1.0.apk)**
+* **[Download Angry Birds Go! (`1.8.7` — `v1.0`, ~331 MB)](https://github.com/cukierbezsoli/angry-birds-android17-ports/releases/download/go-v1.0/AngryBirdsGo-1.8.7-Android17-arm64-v1.0.apk)**
+
+> **How to install:** Tap the downloaded `.apk` file on your Android phone, allow *"Install unknown apps"* if prompted, and open the game. Everything is self-contained (no OBB or extra files needed). You can also browse all versions on the **[Releases page](https://github.com/cukierbezsoli/angry-birds-android17-ports/releases)**.
+
+---
+
 ## Supported Games
 
-| Game | Status | Architecture | Page Size | Target SDK | Notes |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **[Angry Birds Epic (`3.0.1`)](epic/README.md)** | Ready (`v1.0`) | `arm64-v8a` (IL2CPP) | 16 KB aligned | API 36 (tested on Android 17 / API 37) | Full offline mode, no OBB, P2W removed & progression rebalanced |
-| **[Angry Birds Go! (`1.8.7`)](go/README.md)** | Ready (`v1.0`) | `arm64-v8a` (ZettaBridge / Dynarmic) | 16 KB aligned | API 35 (tested on Android 17 / API 37) | Full offline mode, 60–144 FPS selector (via Toons.TV button), 15 energy, 4x F2P economy, no ads/IAP |
+| Game | Download | Status | Architecture | Page Size | Target SDK | Notes |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **[Angry Birds Epic (`3.0.1`)](epic/README.md)** | **[Download APK](https://github.com/cukierbezsoli/angry-birds-android17-ports/releases/download/epic-v1.0/AngryBirdsEpic-Android17-arm64-v1.0.apk)** | Ready (`v1.0`) | `arm64-v8a` (IL2CPP) | 16 KB aligned | API 36 (tested on Android 17 / API 37) | Full offline mode, no OBB, P2W removed & progression rebalanced |
+| **[Angry Birds Go! (`1.8.7`)](go/README.md)** | **[Download APK](https://github.com/cukierbezsoli/angry-birds-android17-ports/releases/download/go-v1.0/AngryBirdsGo-1.8.7-Android17-arm64-v1.0.apk)** | Ready (`v1.0`) | `arm64-v8a` (ZettaBridge / Dynarmic) | 16 KB aligned | API 35 (tested on Android 17 / API 37) | Full offline mode, 60–144 FPS selector (via Toons.TV button), 15 energy, 4x F2P economy, no ads/IAP |
 
 ---
 

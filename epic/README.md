@@ -2,6 +2,8 @@
 
 Tested on **Google Pixel 7** and **Google Pixel 9 Pro** running **Android 17 (API 37, `arm64-v8a`-only)**.
 
+> **[Download AngryBirdsEpic-Android17-arm64-v1.0.apk (~209 MB)](https://github.com/cukierbezsoli/angry-birds-android17-ports/releases/download/epic-v1.0/AngryBirdsEpic-Android17-arm64-v1.0.apk)** — tap to download and install directly on Android 7–17 (no OBB needed).
+
 ---
 
 ## Technical Changes (Android 15–17 Compatibility)
