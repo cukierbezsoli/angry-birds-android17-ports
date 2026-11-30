@@ -60,3 +60,13 @@ Tested on **Google Pixel 9 Pro** running **Android 17 (API 37, `arm64-v8a`-only,
    ./epic/scripts/verify_android17_apk.sh AngryBirdsGo-1.8.7-Android17-arm64-v1.0.apk
    zipalign -c -P 16 4 AngryBirdsGo-1.8.7-Android17-arm64-v1.0.apk
    ```
+
+---
+
+## Credits & Acknowledgements
+
+* **[ZailoxTT/ZettaBridge](https://github.com/ZailoxTT/ZettaBridge)** (plus PRs #9 OpenSL ES audio, #10 `ANativeActivity_finish`, #11 `PluginContext` `RECEIVER_EXPORTED`, and #18 `AAsset_getBuffer` cleanup) — the 64-bit ARM32 translation runtime at the heart of this port.
+* **[MerryMage/dynarmic](https://github.com/MerryMage/dynarmic)** — ARM32→ARM64 dynamic recompiler used by ZettaBridge.
+* **[LSPosed/AndroidHiddenApiBypass](https://github.com/LSPosed/AndroidHiddenApiBypass)** — framework hook support in the launcher.
+* **Angry Birds Go! Nitro community** — inspiration for the 60 FPS unlock, increased energy cap, and fair F2P economy balance.
+

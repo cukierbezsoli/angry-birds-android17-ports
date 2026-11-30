@@ -46,6 +46,18 @@ angry-birds-android17-ports/
 
 ---
 
+## Credits & Acknowledgements
+
+This project builds on the incredible work of open-source developers and the Angry Birds preservation community:
+
+* **[ZailoxTT/ZettaBridge](https://github.com/ZailoxTT/ZettaBridge)** — ARM32→ARM64 Android translation layer (including community PRs for OpenSL ES audio, `ANativeActivity_finish`, `PluginContext`, and `AAsset_getBuffer` lifecycle) that makes running 32-bit native games like *Angry Birds Go!* on 64-bit-only Android 15–17 devices possible.
+* **[MerryMage/dynarmic](https://github.com/MerryMage/dynarmic)** — ARM dynamic recompiler powering ZettaBridge's CPU translation.
+* **[LSPosed/AndroidHiddenApiBypass](https://github.com/LSPosed/AndroidHiddenApiBypass)** — hidden API bypass used by the ZettaBridge launcher.
+* **[jooapa/Angry_Birds_Decompilation](https://github.com/jooapa/Angry_Birds_Decompilation)** — classic Angry Birds reverse-engineering and decompilation reference.
+* **Angry Birds Epic (`3.0.1` decompilation) & Angry Birds Go! Nitro communities** — for game preservation work and inspiration behind the offline F2P balance and 60 FPS patches.
+
+---
+
 ## Disclaimer
 
 This is an unofficial fan preservation & compatibility project. *Angry Birds* and all related assets and trademarks belong to Rovio Entertainment / SEGA. No proprietary game assets are distributed in the Git repository.
