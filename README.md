@@ -9,6 +9,7 @@ Native **64-bit (`arm64-v8a`)**, **16 KB page-size aligned**, **offline & pay-to
 | Game | Status | Architecture | Page Size | Target SDK | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **[Angry Birds Epic (`3.0.1`)](epic/README.md)** | Ready (`v1.0`) | `arm64-v8a` (IL2CPP) | 16 KB aligned | API 36 (tested on Android 17 / API 37) | Full offline mode, no OBB, P2W removed & progression rebalanced |
+| **[Angry Birds Go! (`1.8.7`)](go/README.md)** | Ready (`v1.0`) | `arm64-v8a` (ZettaBridge / Dynarmic) | 16 KB aligned | API 35 (tested on Android 17 / API 37) | Full offline mode, 60–144 FPS selector (via Toons.TV button), 15 energy, 4x F2P economy, no ads/IAP |
 
 ---
 
@@ -25,18 +26,22 @@ This repository hosts the **patches, build automation, and verification scripts*
 ```text
 angry-birds-android17-ports/
 ├── README.md
-└── epic/
-    ├── README.md                  # Detailed changelog, rebalance summary & build guide
-    ├── editor/
-    │   └── BuildAndroid17.cs      # Unity 6.2 headless & menu APK + AssetBundle builder
-    ├── patches/
-    │   ├── OfflineRebalancePatch.cs
-    │   ├── AdServiceLocalImpl.cs
-    │   ├── DIContainerConfig.cs
-    │   ├── DIContainerBalancing.cs
-    │   └── RequirementOperationServiceRealImpl.cs
-    └── scripts/
-        └── verify_android17_apk.sh # Automated ABI / 16 KB / manifest / signature audit
+├── epic/
+│   ├── README.md                  # Detailed changelog, rebalance summary & build guide
+│   ├── editor/
+│   │   └── BuildAndroid17.cs      # Unity 6.2 headless & menu APK + AssetBundle builder
+│   ├── patches/
+│   │   ├── OfflineRebalancePatch.cs
+│   │   ├── AdServiceLocalImpl.cs
+│   │   ├── DIContainerConfig.cs
+│   │   ├── DIContainerBalancing.cs
+│   │   └── RequirementOperationServiceRealImpl.cs
+│   └── scripts/
+│       └── verify_android17_apk.sh # Automated ABI / 16 KB / manifest / signature audit
+└── go/
+    ├── README.md                  # Detailed changelog, FPS pacer, F2P patches & build guide
+    └── patches/
+        └── patch_libabk.py        # ARM32 binary patcher for Exient XGS libABK.so (v1.8.7)
 ```
 
 ---
