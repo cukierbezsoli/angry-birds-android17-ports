@@ -63,6 +63,12 @@ This project builds on the awesome work of open-source developers and the revers
 
 ---
 
+## Bug Reports & Feedback
+
+Found a bug, crash, or compatibility issue on your device? Please open an issue on **[GitHub Issues](https://github.com/cukierbezsoli/angry-birds-android17-ports/issues)** and include your device model, Android version, and the steps to reproduce it (a `logcat` excerpt is also very helpful).
+
+---
+
 ## Disclaimer
 
 This is an unofficial fan preservation & compatibility project. *Angry Birds* and all related assets and trademarks belong to Rovio Entertainment / SEGA. No proprietary game assets are distributed in the Git repository.
