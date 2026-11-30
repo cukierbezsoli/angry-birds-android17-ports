@@ -58,6 +58,18 @@ This project builds on the incredible work of open-source developers and the Ang
 
 ---
 
+## Credits & Acknowledgments
+
+This project builds on the awesome work of the reverse-engineering, preservation, and modding communities:
+
+* **Angry Birds Epic 3.0.1 Decomp Contributors & Angry Birds Epic Central Community** — for the Unity 6 `3.0.1` decompilation project and foundational offline patches (`LocalAssets`, `AssetsServiceLocalImpl`, `AdServiceLocalImpl`, `LockToScreenSize`, `BuildAssetBundles`).
+* **[AssetRipper](https://github.com/AssetRipper/AssetRipper)** — Unity asset extraction and `AssetRipperPatches` tooling.
+* **[morluto/rea](https://github.com/morluto/rea)** (*Reverse Engineer Anything*) — reverse-engineering analysis toolkit used during APK/binary investigation.
+* **[Apktool](https://github.com/iBotPeaches/Apktool)** & **[JADX](https://github.com/skylot/jadx)** — Android APK resource & DEX inspection tools.
+* **Rovio Entertainment & Chimera Entertainment** — original creators of *Angry Birds Epic*.
+
+---
+
 ## Disclaimer
 
 This is an unofficial fan preservation & compatibility project. *Angry Birds* and all related assets and trademarks belong to Rovio Entertainment / SEGA. No proprietary game assets are distributed in the Git repository.

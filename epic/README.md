@@ -72,3 +72,13 @@ All pay-to-win walls, broken online dependencies, and multi-month grind bottlene
    ```bash
    ./epic/scripts/verify_android17_apk.sh Builds/AngryBirdsEpic-Android17-arm64-v1.0.apk --install
    ```
+
+---
+
+## Credits & Acknowledgments
+
+* **Angry Birds Epic 3.0.1 Decomp Contributors & Angry Birds Epic Central Community** — base Unity 6 `3.0.1` decompilation project and offline asset/ad/widescreen scaffolding (`LocalAssets.cs`, `AssetsServiceLocalImpl.cs`, `AdServiceLocalImpl.cs`, `LockToScreenSize.cs`, `BuildAssetBundles.cs`).
+* **[AssetRipper](https://github.com/AssetRipper/AssetRipper)** — Unity project extraction and `AudioMixerPostprocessor` (`AssetRipperPatches`).
+* **[morluto/rea](https://github.com/morluto/rea)** — reverse-engineering analysis toolkit used while auditing the original `3.0.27463.4821` APK.
+* **[Apktool](https://github.com/iBotPeaches/Apktool)** & **[JADX](https://github.com/skylot/jadx)** — manifest and DEX analysis.
+* **Rovio Entertainment & Chimera Entertainment** — original developers of *Angry Birds Epic*.
