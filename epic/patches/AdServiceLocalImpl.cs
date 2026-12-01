@@ -128,10 +128,11 @@ public class AdServiceLocalImpl : IAdService
 		
 		var cooldownSeconds = placementId switch
 		{
-			"RewardVideo.Gacha" or "RewardVideo.PvPGacha" => 5ul,
-			"RewardVideo.Bossresult" => 5ul,
-			"RewardVideo.Pvpresult" => 5ul,
-			_ => 5ul
+			"RewardVideo.Gacha" or "RewardVideo.PvPGacha" => (ulong)DIContainerBalancing.GameConstantsBalancingDataProvider.GachaVideoTimespan * 60ul,
+			"RewardVideo.FriendshipGate" => 300ul, // 5 min instead of 24h
+			"RewardVideo.Bossresult" => 1800ul,    // 30 min
+			"RewardVideo.Pvpresult" => 1800ul,     // 30 min
+			_ => 900ul                             // 15 min (prevents infinite spam while staying convenient)
 		};
 
 		return DIContainerLogic.GetTimingService().GetCurrentTimestamp() > lastViewedTimestamp + cooldownSeconds;

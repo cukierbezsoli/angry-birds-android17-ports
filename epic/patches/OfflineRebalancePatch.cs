@@ -18,7 +18,7 @@ public static class OfflineRebalancePatch
 		}
 		s_appliedService = service;
 
-		DebugLog.Log("[OfflineRebalancePatch] Applying offline P2W removal & progression rebalance...");
+		DebugLog.Log("[OfflineRebalancePatch] Applying v1.1 two-currency offline rebalance...");
 
 		PatchGameConstants(service);
 		PatchSocialEnvironment(service);
@@ -27,11 +27,12 @@ public static class OfflineRebalancePatch
 		PatchGachaLootTables(service);
 		PatchChronicleCaves(service);
 		PatchHotspots(service);
-		PatchExperienceCurves(service);
+		PatchExperienceCurvesAndLevelRewards(service);
 		PatchEnchanting(service);
+		PatchGoldenPigAndPigs(service);
 		PatchRewardLootTables(service);
 
-		DebugLog.Log("[OfflineRebalancePatch] Rebalance applied successfully.");
+		DebugLog.Log("[OfflineRebalancePatch] v1.1 rebalance applied successfully.");
 	}
 
 	private static void PatchGameConstants(IBalancingDataLoaderService service)
@@ -43,62 +44,68 @@ public static class OfflineRebalancePatch
 		{
 			switch (gc.NameId)
 			{
+				// Restore Daily Golden Pig (was 10 years in 3.0.1 sunset) -> every 2 hours
 				case "TimeGoldenPigSpawn":
-					gc.FloatValue = 1800f; // 30 min instead of 10 years
+					gc.FloatValue = 7200f;
 					break;
 				case "TimeGoldenPigMoveOn":
-					gc.FloatValue = 1800f;
+					gc.FloatValue = 3600f;
 					break;
+				// Map resource nodes: 2h respawn (was 20h), 15 per node (was 10)
 				case "TimeForResourceRespawn":
-					gc.FloatValue = 1800f; // 30 min instead of 20h
+					gc.FloatValue = 7200f;
 					break;
 				case "ResourceSpawnAmountPerNode":
-					gc.FloatValue = 25f; // 25 instead of 10
+					gc.FloatValue = 15f;
 					break;
+				// Dojo refresh: 30 min (was 3h)
 				case "TimeForNextClassUpgrade":
-					gc.FloatValue = 300f; // 5 min Dojo refresh instead of 3h
+					gc.FloatValue = 1800f;
 					break;
+				// Free Gacha every 6h (was 24h), Video Gacha every 4h (240 min, was 720 min)
 				case "FreeGachaTimespan":
-					gc.FloatValue = 3600f; // 1h instead of 24h
+					gc.FloatValue = 21600f;
 					break;
 				case "GachaVideoTimespan":
-					gc.FloatValue = 15f; // 15 min instead of 720 min
+					gc.FloatValue = 240f;
 					break;
 				case "EventPointBoostVideoTimeSpan":
 				case "ArenaPointBoostVideoTimeSpan":
 				case "CinemaNodeVideoTimeSpan":
-					gc.FloatValue = 60f;
+					gc.FloatValue = 1800f;
 					break;
+				// Rainbow Bar: 10 points per roll -> guaranteed Set Item every 10 rolls (was 50 rolls)
 				case "GachaUsesFromNormalOffer":
 				case "GachaUsesFromHighOffer":
 				case "PvpGachaUsesFromNormalOffer":
 				case "PvpGachaUsesFromHighOffer":
-					gc.FloatValue = 10f; // 10 rolls = 100 rainbow bar (guaranteed set)
+					gc.FloatValue = 10f;
 					break;
+				// Fair Lucky Coin costs for convenience / emergency actions
 				case "MightyEagleBirdReqirement":
-					SetPayGold(gc.RequirementValue, 100f);
+					SetPay(gc.RequirementValue, "lucky_coin", 5f); // was 15 LC
 					break;
 				case "ReviveBirdsRequirement":
 				case "ReviveBirdsPvpRequirement":
-					SetPayGold(gc.RequirementValue, 150f);
+					SetPay(gc.RequirementValue, "lucky_coin", 4f); // was 10-15 LC
 					break;
 				case "ReviveSingleBirdsRequirement":
-					SetPayGold(gc.RequirementValue, 75f);
+					SetPay(gc.RequirementValue, "lucky_coin", 2f); // was 5 LC
 					break;
 				case "NextClassSkipRequirement":
-					SetPayGold(gc.RequirementValue, 50f);
+					SetPay(gc.RequirementValue, "lucky_coin", 2f); // was 5 LC
 					break;
 				case "DungeonSkipRequirement":
-					SetPayGold(gc.RequirementValue, 100f);
+					SetPay(gc.RequirementValue, "lucky_coin", 3f); // was 15 LC
 					break;
 				case "RerollChestRequirement":
-					SetPayGold(gc.RequirementValue, 50f);
+					SetPay(gc.RequirementValue, "lucky_coin", 2f); // was 10 LC
 					break;
 				case "RerollChestCostMax":
-					gc.FloatValue = 200f;
+					gc.FloatValue = 15f; // was 320 LC
 					break;
 				case "RerollChestCostIncrease":
-					gc.FloatlistValue = new List<float> { 50f, 100f, 150f, 200f };
+					gc.FloatlistValue = new List<float> { 2f, 4f, 8f, 15f };
 					break;
 			}
 		}
@@ -111,14 +118,14 @@ public static class OfflineRebalancePatch
 
 		foreach (var s in list)
 		{
-			s.TimeForGetFriendBird = 60u;
-			s.TimeForFreeGachaRollSpawn = 3600u;
+			s.TimeForGetFriendBird = 1800u; // 30 min (was 12h)
+			s.TimeForFreeGachaRollSpawn = 21600u; // 6h (was 24h)
 			s.FriendshipGateHelpCooldown = 0u;
 			s.FriendshipEssenceCooldown = 0u;
-			s.McCoolVisitMinCooldown = 1800;
-			s.McCoolVisitMaxCooldown = 3600;
-			SetPayGold(s.MightyEagleBirdReqirement, 100f);
-			SetPayGold(s.SkipCooldownRequirement, 50f);
+			s.McCoolVisitMinCooldown = 14400; // 4h (was 4 days)
+			s.McCoolVisitMaxCooldown = 28800; // 8h (was 7 days)
+			SetPay(s.MightyEagleBirdReqirement, "lucky_coin", 5f);
+			SetPay(s.SkipCooldownRequirement, "lucky_coin", 2f);
 		}
 	}
 
@@ -132,20 +139,21 @@ public static class OfflineRebalancePatch
 			var cat = offer.Category ?? string.Empty;
 			var id = offer.NameId ?? string.Empty;
 
-			// Unlock all 20 hidden elite upgrades
+			// Unlock all 20 hidden Elite upgrades so every class can reach Elite offline
 			if (cat == "shop_global_classes" && offer.HideUnlessOnSale)
 			{
 				offer.HideUnlessOnSale = false;
 			}
 
-			// Friend gate bypass cost: 5 LC -> 50 Gold per friend (250 Gold per gate)
+			// Friendship Gate bypass: 2 LC per friend (10 LC per gate, was 25 LC)
 			if (cat == "friend_gate" && id == "offer_buy_friend_for_gate")
 			{
-				ReplacePayCurrency(offer.BuyRequirements, "lucky_coin", "gold", 50f);
+				ReplacePayCurrency(offer.BuyRequirements, "lucky_coin", "lucky_coin", 2f);
 				continue;
 			}
 
-			// Dojo mastery offers: 3x XP and all for Gold
+			// Mighty Eagle's Dojo: 2x Mastery XP (1000 XP single/bird, 2500 XP all)
+			// Single class & bird offers use Snoutlings; All-Birds offer stays Lucky Coins (12 LC)
 			if (cat == "shop_dojo_mastery")
 			{
 				if (offer.OfferContents != null)
@@ -153,84 +161,93 @@ public static class OfflineRebalancePatch
 					var keys = offer.OfferContents.Keys.ToList();
 					foreach (var k in keys)
 					{
-						offer.OfferContents[k] = offer.OfferContents[k] * 3;
+						var mult = id == "offer_mastery_all" ? 2.5f : 2f;
+						offer.OfferContents[k] = (int)Math.Round(offer.OfferContents[k] * mult);
 					}
 				}
 				if (id == "offer_mastery_all")
 				{
-					ReplacePayCurrency(offer.BuyRequirements, "lucky_coin", "gold", 800f);
+					ReplacePayCurrency(offer.BuyRequirements, "lucky_coin", "lucky_coin", 12f); // was 75 LC
 				}
 				else if (id.StartsWith("offer_mastery_bird_"))
 				{
-					ReplacePayCurrency(offer.BuyRequirements, "lucky_coin", "gold", 250f);
+					ReplacePayCurrency(offer.BuyRequirements, "lucky_coin", "gold", 250f); // was 15 LC
 				}
 				continue;
 			}
 
-			// Global classes & Elite skins: LC -> fair Gold prices
+			// Premium Classes & Elite Skins: KEEP in Lucky Coins at fair, earnable prices!
 			if (cat == "shop_global_classes" || cat.StartsWith("shop_trainer_"))
 			{
 				if (id.Contains("skin"))
 				{
-					ReplacePayCurrency(offer.BuyRequirements, "lucky_coin", "gold", 1500f);
+					// All 30 Elite skins: 25 LC (was 90 LC)
+					ReplacePayCurrency(offer.BuyRequirements, "lucky_coin", "lucky_coin", 25f);
 				}
 				else
 				{
 					var lc = GetPayValue(offer.BuyRequirements, "lucky_coin");
 					if (lc > 0f)
 					{
-						var goldCost = lc <= 150f ? 1200f : 2000f;
-						ReplacePayCurrency(offer.BuyRequirements, "lucky_coin", "gold", goldCost);
+						// 130 LC classes -> 40 LC; 260 LC classes -> 65 LC
+						var newLc = lc <= 150f ? 40f : 65f;
+						ReplacePayCurrency(offer.BuyRequirements, "lucky_coin", "lucky_coin", newLc);
 					}
 				}
 				continue;
 			}
 
-			// Camp upgrades, Golden Chili, Shards & Resource bundles
+			// Camp permanent upgrades & Shards bundles: KEEP in Lucky Coins at fair prices!
 			if (cat == "shop_global_specials")
 			{
 				if (id == "offer_permanent_golden_chili_standard")
-					ReplacePayCurrency(offer.BuyRequirements, "lucky_coin", "gold", 1500f);
+					ReplacePayCurrency(offer.BuyRequirements, "lucky_coin", "lucky_coin", 45f); // was 125 LC
 				else if (id == "offer_permanent_forge_standard_01" || id == "offer_upgrade_cauldron_permanent_01")
-					ReplacePayCurrency(offer.BuyRequirements, "lucky_coin", "gold", 1200f);
+					ReplacePayCurrency(offer.BuyRequirements, "lucky_coin", "lucky_coin", 40f); // was 125 LC
 				else if (id == "offer_permanent_forge_standard_02" || id == "offer_upgrade_cauldron_permanent_02")
-					ReplacePayCurrency(offer.BuyRequirements, "lucky_coin", "gold", 3500f);
+					ReplacePayCurrency(offer.BuyRequirements, "lucky_coin", "lucky_coin", 120f); // was 700 LC
 				else if (id == "offer_shards_bundle_01")
 				{
-					ReplacePayCurrency(offer.BuyRequirements, "lucky_coin", "gold", 250f);
+					ReplacePayCurrency(offer.BuyRequirements, "lucky_coin", "lucky_coin", 5f); // was 15 LC
 					if (offer.OfferContents != null && offer.OfferContents.ContainsKey("shard"))
-						offer.OfferContents["shard"] = 10;
+						offer.OfferContents["shard"] = 10; // 10 shards for 5 LC
 				}
 				else if (id == "offer_shards_bundle_02")
-					ReplacePayCurrency(offer.BuyRequirements, "lucky_coin", "gold", 1000f);
+					ReplacePayCurrency(offer.BuyRequirements, "lucky_coin", "lucky_coin", 20f); // 50 shards for 20 LC (was 125 LC)
 				else if (id == "offer_resource_bundle_01" || id == "offer_ingredient_bundle_01")
-					ReplacePayCurrency(offer.BuyRequirements, "lucky_coin", "gold", 400f);
+					ReplacePayCurrency(offer.BuyRequirements, "lucky_coin", "lucky_coin", 10f); // was 40 LC
 				continue;
 			}
 
-			// Friendship essence packs
+			// Soft currency & Friendship Essence exchange
 			if (cat == "shop_global_premium_soft")
 			{
 				if (id == "offer_friendship_essence_few")
-					ReplacePayCurrency(offer.BuyRequirements, "lucky_coin", "gold", 200f);
+					ReplacePayCurrency(offer.BuyRequirements, "lucky_coin", "lucky_coin", 5f); // 10 essence for 5 LC (was 40 LC)
 				else if (id == "offer_friendship_essence_medium")
-					ReplacePayCurrency(offer.BuyRequirements, "lucky_coin", "gold", 600f);
+					ReplacePayCurrency(offer.BuyRequirements, "lucky_coin", "lucky_coin", 15f); // 40 essence for 15 LC (was 100 LC)
+				else if (id == "offer_coins_few")
+					ReplacePayCurrency(offer.BuyRequirements, "lucky_coin", "lucky_coin", 5f); // 250 gold for 5 LC (was 20 LC)
+				else if (id == "offer_coins_medium")
+					ReplacePayCurrency(offer.BuyRequirements, "lucky_coin", "lucky_coin", 40f); // 3000 gold for 40 LC (was 200 LC)
+				else if (id == "offer_coins_lots")
+					ReplacePayCurrency(offer.BuyRequirements, "lucky_coin", "lucky_coin", 180f); // 17500 gold for 180 LC (was 1000 LC)
 				continue;
 			}
 
-			// Instant friendship essence & premium potions
+			// Instant Friendship Essence: 1 LC (was 5 LC)
 			if (id == "offer_instant_resource_friendship_essence")
 			{
-				ReplacePayCurrency(offer.BuyRequirements, "lucky_coin", "gold", 25f);
+				ReplacePayCurrency(offer.BuyRequirements, "lucky_coin", "lucky_coin", 1f);
 			}
 			else if (cat == "global_shop_01_potions")
 			{
 				if (id == "offer_world_potion_purify")
-					ReplacePayCurrency(offer.BuyRequirements, "lucky_coin", "gold", 200f);
+					ReplacePayCurrency(offer.BuyRequirements, "lucky_coin", "lucky_coin", 4f); // was 15 LC
 				else if (id == "offer_world_potion_xp_02")
-					ReplacePayCurrency(offer.BuyRequirements, "lucky_coin", "gold", 300f);
+					ReplacePayCurrency(offer.BuyRequirements, "lucky_coin", "lucky_coin", 10f); // was 45 LC
 				else if (id == "offer_world_potion_damage_all_02")
-					ReplacePayCurrency(offer.BuyRequirements, "lucky_coin", "gold", 350f);
+					ReplacePayCurrency(offer.BuyRequirements, "lucky_coin", "lucky_coin", 10f); // was 45 LC
 			}
 		}
 	}
@@ -245,12 +262,14 @@ public static class OfflineRebalancePatch
 			var lc = GetPayValue(g.BuyRequirements, "lucky_coin");
 			if (lc <= 0f) continue;
 
+			// Keep Gacha in Lucky Coins, tuned to offline LC income:
+			// Single roll: 2 LC (was 3-5 LC) | 10x roll: 15 LC (was 27-45 LC) | Preview: 30 LC (was 100 LC)
 			if (lc <= 5f)
-				ReplacePayCurrency(g.BuyRequirements, "lucky_coin", "gold", 150f);
+				ReplacePayCurrency(g.BuyRequirements, "lucky_coin", "lucky_coin", 2f);
 			else if (lc <= 50f)
-				ReplacePayCurrency(g.BuyRequirements, "lucky_coin", "gold", 1200f);
+				ReplacePayCurrency(g.BuyRequirements, "lucky_coin", "lucky_coin", 15f);
 			else
-				ReplacePayCurrency(g.BuyRequirements, "lucky_coin", "gold", 1500f);
+				ReplacePayCurrency(g.BuyRequirements, "lucky_coin", "lucky_coin", 30f);
 		}
 	}
 
@@ -265,10 +284,11 @@ public static class OfflineRebalancePatch
 				continue;
 
 			var setEntry = lt.LootTableEntries.FirstOrDefault(e => e.NameId.Contains("_set_content"));
-			if (setEntry == null || setEntry.Probability >= 15f)
+			if (setEntry == null || setEntry.Probability >= 12f)
 				continue;
 
-			var targetSetProb = lt.NameId.Contains("riot") ? 30f : 15f;
+			// 12% Set Item chance normally (was 2-3%), 25% during Rainbow Riot
+			var targetSetProb = lt.NameId.Contains("riot") ? 25f : 12f;
 			var delta = targetSetProb - setEntry.Probability;
 			setEntry.Probability = targetSetProb;
 
@@ -309,22 +329,30 @@ public static class OfflineRebalancePatch
 		{
 			// Keep IsSpecificWeekday in EnterRequirements (CampStateMgr.SetupDungeonInfos depends on it);
 			// weekday unlock is handled in RequirementOperationServiceRealImpl.
+			// Give Daily Dungeons a fair 30 min cooldown (instead of 24h or 0s infinite spam).
 			if (h.CooldownInSeconds > 0 && h.NameId != null && h.NameId.Contains("dungeon"))
 			{
-				h.CooldownInSeconds = 0;
+				h.CooldownInSeconds = 1800; // 30 min
 			}
 		}
 	}
 
-	private static void PatchExperienceCurves(IBalancingDataLoaderService service)
+	private static void PatchExperienceCurvesAndLevelRewards(IBalancingDataLoaderService service)
 	{
 		var levels = service.GetBalancingDataList<ExperienceLevelBalancingData>() as List<ExperienceLevelBalancingData>;
 		if (levels != null)
 		{
 			foreach (var lv in levels)
 			{
+				// 20% faster leveling (was 35%) so campaign stays challenging while late Caves don't stall
 				if (lv.Experience > 0)
-					lv.Experience = Math.Max(20, (int)Math.Round(lv.Experience * 0.65f));
+					lv.Experience = Math.Max(25, (int)Math.Round(lv.Experience * 0.80f));
+
+				// Increase level-up Lucky Coin reward from 3 LC to 5 LC (495 LC total from Lv 1..100)
+				if (lv.LootTableAdditional != null && lv.LootTableAdditional.ContainsKey("lucky_coin"))
+				{
+					lv.LootTableAdditional["lucky_coin"] = 5;
+				}
 			}
 		}
 
@@ -333,8 +361,9 @@ public static class OfflineRebalancePatch
 		{
 			foreach (var m in mastery)
 			{
+				// 60% less Mastery XP grind (0.40x instead of 0.25x): ~183k total per class instead of 459k
 				if (m.Experience > 0)
-					m.Experience = Math.Max(10, (int)Math.Round(m.Experience * 0.25f));
+					m.Experience = Math.Max(10, (int)Math.Round(m.Experience * 0.40f));
 			}
 		}
 	}
@@ -346,30 +375,44 @@ public static class OfflineRebalancePatch
 
 		foreach (var e in list)
 		{
-			HalveEnchantCosts(e.BuyRequirements);
-			HalveEnchantCosts(e.BuyRequirementsSet);
+			ScaleEnchantCosts(e.BuyRequirements, 0.65f);
+			ScaleEnchantCosts(e.BuyRequirementsSet, 0.65f);
 			if (e.SkipCostRequirement != null)
 			{
 				foreach (var sk in e.SkipCostRequirement)
 				{
 					if (sk.RequirementType == RequirementType.PayItem && sk.NameId == "lucky_coin")
 					{
-						sk.NameId = "gold";
-						sk.Value = Math.Max(25f, sk.Value * 2f);
+						sk.Value = Math.Max(2f, (float)Math.Ceiling(sk.Value * 0.25f)); // 2..25 LC instead of 5..100 LC
 					}
 				}
 			}
 		}
 	}
 
-	private static void HalveEnchantCosts(List<Requirement> reqs)
+	private static void ScaleEnchantCosts(List<Requirement> reqs, float factor)
 	{
 		if (reqs == null) return;
 		foreach (var r in reqs)
 		{
 			if (r.RequirementType == RequirementType.PayItem && (r.NameId == "gold" || r.NameId == "shard"))
 			{
-				r.Value = Math.Max(1f, (float)Math.Ceiling(r.Value * 0.5f));
+				r.Value = Math.Max(1f, (float)Math.Ceiling(r.Value * factor));
+			}
+		}
+	}
+
+	private static void PatchGoldenPigAndPigs(IBalancingDataLoaderService service)
+	{
+		var pigs = service.GetBalancingDataList<PigBalancingData>() as List<PigBalancingData>;
+		if (pigs == null) return;
+
+		foreach (var p in pigs)
+		{
+			if (p.NameId == "pig_golden_pig" && p.LootTableDefeatBonus != null && p.LootTableDefeatBonus.ContainsKey("lucky_coin"))
+			{
+				// Daily Golden Pig grants 8 LC (was 1 LC) every 2h
+				p.LootTableDefeatBonus["lucky_coin"] = 8;
 			}
 		}
 	}
@@ -384,46 +427,87 @@ public static class OfflineRebalancePatch
 			if (lt.LootTableEntries == null) continue;
 			var id = lt.NameId ?? string.Empty;
 
+			// Leave individual pig defeat gold at VANILLA values (so normal enemies don't explode into 350 coins!)
+			// Only gently boost chests and dungeon/battle wheels by 1.25x, and boost world/cave LC chests by 1.5x.
+			var isPigKillGold = id.Contains("_defeated_gold");
+			var isChest = id.StartsWith("treasure_chest_") || id.StartsWith("loot_treasurechest_") || id.StartsWith("loot_chronicle_chest_");
+
 			foreach (var entry in lt.LootTableEntries)
 			{
-				if (entry.NameId == "gold" && !id.Contains("shop"))
+				if (entry.BaseValue <= 0) continue;
+
+				if (entry.NameId == "gold" && !id.Contains("shop") && !isPigKillGold)
 				{
-					entry.BaseValue = Math.Max(1, (int)Math.Round(entry.BaseValue * 2.5f));
+					entry.BaseValue = Math.Max(1, (int)Math.Round(entry.BaseValue * 1.25f));
 				}
-				else if (entry.NameId == "lucky_coin" && id.Contains("goldenpig"))
+				else if (entry.NameId == "lucky_coin" && isChest)
 				{
-					entry.BaseValue = Math.Max(10, entry.BaseValue * 5);
+					entry.BaseValue = Math.Max(entry.BaseValue + 2, (int)Math.Round(entry.BaseValue * 1.5f));
+				}
+				else if (entry.NameId == "lucky_coin" && id == "loot_goldenpig_boss")
+				{
+					entry.BaseValue = 15; // was 10 LC
 				}
 			}
 
-			// Add Shards & Friendship Essence to Dungeon and Cave Boss wheels so endgame materials drop offline
-			if ((id.Contains("wheel_dungeon") || (id.Contains("cave") && id.Contains("boss"))) &&
-			    !lt.LootTableEntries.Any(e => e.NameId == "shard"))
+			// Chronicle Cave Boss Chests (23 chests: loot_treasurechest_cc_floor_01_boss .. 23_boss):
+			// Grant guaranteed 10 Lucky Coins + 5 Shards + 3 Friendship Essence per Cave Boss!
+			if (id.StartsWith("loot_treasurechest_cc_floor_") && id.EndsWith("_boss"))
 			{
-				lt.LootTableEntries.Add(new LootTableEntry
-				{
-					NameId = "shard",
-					Probability = 0.5f,
-					BaseValue = 3,
-					Span = 2
-				});
-				lt.LootTableEntries.Add(new LootTableEntry
-				{
-					NameId = "friendship_essence",
-					Probability = 0.5f,
-					BaseValue = 2,
-					Span = 1
-				});
+				AddOrUpdateLootEntry(lt.LootTableEntries, "lucky_coin", 1f, 10, 0);
+				AddOrUpdateLootEntry(lt.LootTableEntries, "shard", 1f, 5, 0);
+				AddOrUpdateLootEntry(lt.LootTableEntries, "friendship_essence", 1f, 3, 0);
+			}
+
+			// Daily Dungeon Wheels (20 tables: battle_dungeon_levels_00..09 & battle_dungeon_hard_levels_00..09):
+			// Replace 3 of the repetitive gold slices with Lucky Coins, Shards, and Friendship Essence!
+			// (Wheel tables MUST stay at 8 entries for the 8-slice prize wheel UI!)
+			if (id.StartsWith("battle_dungeon_") && lt.LootTableEntries.Count == 8)
+			{
+				var isHard = id.Contains("_hard_");
+				// Slot 3 -> Lucky Coins (4 normal / 7 hard)
+				lt.LootTableEntries[3].NameId = "lucky_coin";
+				lt.LootTableEntries[3].BaseValue = isHard ? 7 : 4;
+				lt.LootTableEntries[3].Span = 0;
+
+				// Slot 5 -> Enchantment Shards (3 normal / 5 hard)
+				lt.LootTableEntries[5].NameId = "shard";
+				lt.LootTableEntries[5].BaseValue = isHard ? 5 : 3;
+				lt.LootTableEntries[5].Span = 0;
+
+				// Slot 7 -> Friendship Essence (2 normal / 4 hard)
+				lt.LootTableEntries[7].NameId = "friendship_essence";
+				lt.LootTableEntries[7].BaseValue = isHard ? 4 : 2;
+				lt.LootTableEntries[7].Span = 0;
 			}
 		}
 	}
 
-	private static void SetPayGold(Requirement req, float goldAmount)
+	private static void AddOrUpdateLootEntry(List<LootTableEntry> entries, string nameId, float prob, int baseVal, int span)
+	{
+		var existing = entries.FirstOrDefault(e => e.NameId == nameId);
+		if (existing != null)
+		{
+			existing.BaseValue = Math.Max(existing.BaseValue, baseVal);
+			existing.Probability = prob;
+			existing.Span = span;
+			return;
+		}
+		entries.Add(new LootTableEntry
+		{
+			NameId = nameId,
+			Probability = prob,
+			BaseValue = baseVal,
+			Span = span
+		});
+	}
+
+	private static void SetPay(Requirement req, string currencyId, float amount)
 	{
 		if (req == null) return;
 		req.RequirementType = RequirementType.PayItem;
-		req.NameId = "gold";
-		req.Value = goldAmount;
+		req.NameId = currencyId;
+		req.Value = amount;
 	}
 
 	private static float GetPayValue(List<Requirement> reqs, string itemNameId)

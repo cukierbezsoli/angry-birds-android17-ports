@@ -1,8 +1,6 @@
-# Angry Birds Epic — Android 17 Port & Offline Rebalance (`v1.0`)
+# Angry Birds Epic — Android 17 Port & Offline Rebalance (`v1.1`)
 
 Tested on **Google Pixel 7** and **Google Pixel 9 Pro** running **Android 17 (API 37, `arm64-v8a`-only)**.
-
-> **[Download AngryBirdsEpic-Android17-arm64-v1.0.apk (~209 MB)](https://github.com/cukierbezsoli/angry-birds-android17-ports/releases/download/epic-v1.0/AngryBirdsEpic-Android17-arm64-v1.0.apk)** — tap to download and install directly on Android 7–17 (no OBB needed).
 
 ---
 
@@ -11,44 +9,47 @@ Tested on **Google Pixel 7** and **Google Pixel 9 Pro** running **Android 17 (AP
 * **Engine:** Built with **Unity `6000.2.7f2`** (IL2CPP)
 * **Architecture:** Native **`arm64-v8a`** only (no legacy 32-bit `armeabi-v7a`)
 * **Memory Alignment:** All native libraries (`libil2cpp.so`, `libunity.so`, `libmain.so`) verified **16 KB page-size aligned** (`ELF LOAD Align >= 0x4000`)
-* **SDK Levels:** `minSdkVersion = 24`, `targetSdkVersion = 36` (installs cleanly on Android 17 without `--bypass-low-target-sdk-block`)
+* **SDK Levels:** `minSdkVersion = 24`, `targetSdkVersion = 36`, `versionCode = 2` (clean in-place upgrade over `v1.0` without losing save data!)
 * **No OBB / Scoped Storage issues:** All 27 Android-compiled `.assetbundle` files are packed inside `StreamingAssets/local/`
 * **Legacy Native Plugins Removed:** Disabled obsolete Google Play Games (`0.9.50`) manifest plugin and guarded missing `libchimera.so` (`PlayDoom`) P/Invoke calls
-* **In-place Updates:** Installing newer builds signed with the same keystore preserves existing save data
 
 ---
 
-## Offline & Fair Progression Rebalance (`OfflineRebalancePatch.cs`)
+## Fair Two-Currency Offline Rebalance (`v1.1` — `OfflineRebalancePatch.cs`)
 
-All pay-to-win walls, broken online dependencies, and multi-month grind bottlenecks have been rebalanced for comfortable single-player offline play:
+Designed to feel like a **complete, rewarding single-player RPG** — zero IAP paywalls and zero multi-month grind, while keeping **both currencies (Snoutlings & Lucky Coins)** genuinely meaningful and preserving game challenge.
 
-### Economy & Shops
-* **All 10 premium bird classes** (Paladin, Bard, Skulkers, Stone Guard, Thunderbird, Illusionist, Witch, Sea Dog, Frost Savage, Treasure Hunters): converted from Lucky Coins to **Snoutlings (`1,200–2,000`)**
-* **All 30 Elite Class upgrades** (+10% HP / +10% ATK): unlocked in the shop (`HideUnlessOnSale = false`, including the 20 previously hidden ones) and priced at **`1,500` Snoutlings**
-* **Permanent Camp Upgrades:** Golden Chili (`1,500`), Golden Anvil & Cauldron (`1,200`), Diamond Anvil & Cauldron (`3,500`) — all in Snoutlings
-* **Shards & Friendship Essence:** Buyable with Snoutlings (`250` for 10 Shards, `1,000` for 50 Shards; `25` per Essence, `200` for 10, `600` for 40), plus added as drops to **Dungeon & Chronicle Cave Boss wheels**
-* **Battle & Wheel Snoutlings:** `2.5x` multiplier
-* **Daily Golden Pig fixed:** Respawn timer restored from `10 years` (`316,224,000s` sunset value) to **30 minutes**, with `5x` Lucky Coin reward
-* **Revives, Mighty Eagle, Chest Rerolls & Premium Potions:** Converted from Lucky Coins to affordable Snoutling costs
+### 1. Snoutlings (Silver Coins — Everyday Progression)
+* **Enemy defeat gold:** kept at **vanilla values** (no inflated 350-coin normal enemy drops!)
+* **Chests & battle/dungeon wheels:** gentle **`1.25x`** boost
+* **Used for:** standard trainer classes (`100–2,000`), all weapon/offhand/potion crafting recipes, single-class & single-bird Dojo training (`100 / 250`), crafting, and Enchanting
 
-### Golden Pig Machine (Gacha)
-* Roll cost changed to **`150` Snoutlings** (1x) / **`1,200` Snoutlings** (10x)
-* Set Item drop rate increased from `2–3%` to **`15%`** (**`30%`** during Rainbow Riot)
-* Rainbow Bar fills in **10 rolls** (instead of 50) for a guaranteed Set Item
-* Free roll cooldown reduced from 24h to **1 hour**
+### 2. Lucky Coins (Golden Coins — Earnable Premium Progression)
+**Steady offline income (~1,000–1,600+ LC over a normal playthrough):**
+* **Level-ups (Lv 1–100):** `5 LC` per level (was `3 LC`) → **495 LC** total
+* **Daily Golden Pig (restored!):** respawns every **2 hours** (was set to `10 years` in 3.0.1 sunset) and grants **`8 LC`** (was `1 LC`); Golden Pig Boss grants **`15 LC`**
+* **Chronicle Cave Boss Chests (23 bosses):** each guarantees **`10 LC` + `5 Shards` + `3 Friendship Essence`**
+* **World Map & Castle Chests:** `1.5x` Lucky Coins
+* **Daily Dungeon Wheels:** 3 of the 8 wheel slices replaced with **Lucky Coins (`4` normal / `7` hard)**, **Shards (`3` / `5`)**, and **Friendship Essence (`2` / `4`)**
+* **Monthly Calendar:** native `65 LC` per month (`Day 7/14/21/28`) + Shards, Essence, Mastery, and Chests
 
-### Chronicle Caves, Friendship Gates & Timers
-* **Chronicle Caves (1–26):** All 464 three-bird battles switched from `2 own + 1 friend` to **3 own birds** (`UsableFriendBirdsCount = 0`)
-* **Friendship Gates:** Unlockable with **`50` Snoutlings per slot** (`250` per gate) or instant ad-reward clicks
-* **Daily Dungeons:** All 7 dungeons open **every day of the week** with **0s cooldown**
-* **Mighty Eagle's Dojo:** Refreshes every **5 minutes** (instead of 3h), **3x Mastery XP** per offer, all offers purchasable with Snoutlings
-* **Map Resource Nodes:** Respawn every **30 minutes** (instead of 20h), **25 resources** per node (instead of 10)
-* **Rewarded Ad Buttons (`AdServiceLocalImpl`):** Instant reward with **5s cooldown**
+**Fair Lucky Coin prices:**
+* **All 10 Premium Bird Classes:** `40 LC` (Paladin, Bard, Skulkers — was `130 LC`) and `65 LC` (Stone Guard, Thunderbird, Illusionist, Witch, Sea Dog, Frost Savage, Treasure Hunters — was `260 LC`)
+* **All 30 Elite Class Upgrades (+10% HP / +10% ATK):** unlocked in the shop (`HideUnlessOnSale = false`, including the 20 previously hidden ones) at **`25 LC`** (was `90 LC`)
+* **Permanent Camp Upgrades:** Golden Chili **`45 LC`** (was `125`), Golden Anvil & Cauldron **`40 LC`** (was `125`), Diamond Anvil & Cauldron **`120 LC`** (was `700`)
+* **Golden Pig Machine (Gacha):** **`2 LC`** (1x, was `3–5`) / **`15 LC`** (10x, was `27–45`); Set Item chance **`12%`** (**`25%`** during Rainbow Riot, was `2–3%`); Rainbow Bar fills in **10 rolls** (was `50`); free roll every **6 hours**
+* **Mighty Eagle's Dojo (All-Birds offer):** **`12 LC`** (was `75 LC`) for **`2,500 Mastery XP`** across all classes
+* **Convenience & Emergency:** Revive single bird **`2 LC`** / team **`4 LC`**, Mighty Eagle **`5 LC`**, Chest reroll **`2–15 LC`**, Shards bundles **`5 LC` (10x) / `20 LC` (50x)**, Friendship Essence **`1 LC` (1x) / `5 LC` (10x) / `15 LC` (40x)**, Friendship Gates **`2 LC` per slot** (`10 LC` per gate)
 
-### Progression Curves
-* **Class Mastery (Ranks 1–100):** Required XP reduced by **75%** (`0.25x`)
-* **Player Level (1–100):** Required XP reduced by **35%** (`0.65x`)
-* **Enchanting (0–10):** Snoutling and Shard costs reduced by **50%**
+### 3. Progression Curves, Caves & Timers
+* **Chronicle Caves (1–26):** all 464 three-bird battles allow **3 own birds** (`UsableFriendBirdsCount = 0`)
+* **Daily Dungeons:** all 7 dungeons open **every day of the week** with a **30-minute cooldown** (was 24h + weekday-locked)
+* **Mighty Eagle's Dojo:** refreshes every **30 minutes** (was 3h), **2x–2.5x Mastery XP** per offer
+* **Class Mastery (Ranks 1–100):** required XP reduced by **60%** (`0.40x`) — steady, rewarding pace without hitting max rank overnight
+* **Player Level (1–100):** required XP reduced by **20%** (`0.80x`)
+* **Enchanting (0–10):** Snoutling & Shard costs reduced by **35%** (`0.65x`), LC skip reduced to `2–25 LC`
+* **Map Resource Nodes:** respawn every **2 hours** (was 20h), **15 resources** per node (was 10)
+* **Rewarded Ad Buttons (`AdServiceLocalImpl`):** balanced non-spam cooldowns — **15 min** general/battle, **4h** Gacha video roll, **5 min** Friendship Gate
 
 ---
 
@@ -68,11 +69,11 @@ All pay-to-win walls, broken online dependencies, and multi-month grind bottlene
      -projectPath /path/to/3.0.1Decomp \
      -buildTarget Android \
      -executeMethod BuildAndroid17.BuildCLI \
-     -outputApk Builds/AngryBirdsEpic-Android17-arm64-v1.0.apk
+     -outputApk Builds/AngryBirdsEpic-Android17-arm64-v1.1.apk
    ```
 5. Verify binary compatibility & install via ADB:
    ```bash
-   ./epic/scripts/verify_android17_apk.sh Builds/AngryBirdsEpic-Android17-arm64-v1.0.apk --install
+   ./epic/scripts/verify_android17_apk.sh Builds/AngryBirdsEpic-Android17-arm64-v1.1.apk --install
    ```
 
 ---
