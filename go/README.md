@@ -1,8 +1,8 @@
-# Angry Birds Go! (`1.8.7`) — Android 17 Port & F2P Rebalance (`v1.0`)
+# Angry Birds Go! (`1.8.7`) — Android 17 Port & F2P Rebalance (`v1.1`)
 
 Tested on **Google Pixel 9 Pro** running **Android 17 (API 37, `arm64-v8a`-only, 16 KB page size)**.
 
-> **[Download AngryBirdsGo-1.8.7-Android17-arm64-v1.0.apk (~331 MB)](https://github.com/cukierbezsoli/angry-birds-android17-ports/releases/download/go-v1.0/AngryBirdsGo-1.8.7-Android17-arm64-v1.0.apk)** — tap to download and install directly on Android 8–17 (no OBB needed).
+> **[Download AngryBirdsGo-1.8.7-Android17-arm64-v1.1.apk (~332 MB)](https://github.com/cukierbezsoli/angry-birds-android17-ports/releases/download/go-v1.1/AngryBirdsGo-1.8.7-Android17-arm64-v1.1.apk)** — tap to download and install directly on Android 8–17 (no OBB needed).
 
 ---
 
