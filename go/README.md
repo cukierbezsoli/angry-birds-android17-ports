@@ -14,7 +14,9 @@ Tested on **Google Pixel 9 Pro** running **Android 17 (API 37, `arm64-v8a`-only,
 * **Self-Contained Single APK (No OBB / No External Data):** All 901 additional episode, track, character animation, and audio assets are merged directly into the bundled APK; first launch automatically prepares the game in internal storage (subsequent launches jump straight into the game)
 * **Runtime Stability Fixes:**
   * Fixed multi-threaded `HostAssets` buffer cache race condition (eliminated Android 17 bionic `Scudo` allocator crashes)
+  * Fixed OpenSL ES `mixer_main` / `player_destroy` deadlocks (unlinked `MediaPlayer` `busy` leak & AB-BA callback mutex lock that caused random freezes near the finish line / when power-up sounds ended)
   * Fixed `ALooper` null-callback FD registration in ZettaBridge so `NativeActivity` input & window events deliver reliably
+  * Forced `sensorLandscape` on the guest activity stub to prevent cropped viewports when launched from portrait
   * Guarded legacy 2015 SDK background exceptions (GCM `PendingIntent`, AdX `org.apache.http`, Play Services) in `MainLooperGuard`
 
 ---
@@ -30,7 +32,7 @@ Tested on **Google Pixel 9 Pro** running **Android 17 (API 37, `arm64-v8a`-only,
 
 ## Offline & Fair Free-to-Play Rebalance (`patch_libabk.py`)
 
-34 verified ARM32 binary patches applied directly to `libABK.so` (inspired by *Angry Birds Go! Nitro*, designed for 100% offline single-player without custom servers):
+40 verified ARM32 binary patches applied directly to `libABK.so` (inspired by *Angry Birds Go! Nitro*, designed for 100% offline single-player without custom servers):
 
 ### Energy & Stamina
 * **Max Energy (Cupcakes):** increased from `5` to **`15`**
@@ -45,7 +47,7 @@ Tested on **Google Pixel 9 Pro** running **Android 17 (API 37, `arm64-v8a`-only,
 ### Zero Ads, Zero IAP, Zero Dead Servers
 * **Microtransactions / IAP disabled:** `CPaymentManager::Purchase_Begin`, `Restore_Begin`, and `GetProductExists` cleanly stubbed
 * **Ads & Analytics disabled:** `CAdsManager::Initialise`, `CAnalyticsManager::Initialise` & `Update` stubbed (prevents offline/pause crashes and `std::bad_alloc`)
-* **Dead CDN Update Checks bypassed:** `CBasicDownloadScreen::StartUpdate`, `Process`, and `CLiveUpdateManager` checks bypassed so the game boots cleanly both offline and with Wi-Fi enabled
+* **Dead CDN Update & Episode Download Checks bypassed:** `CBasicDownloadScreen::StartUpdate`, `Process`, and `CLiveUpdateManager` (`CheckForUpdateOfCoreFiles`, `CheckForForcedUpdateBlocker`, `BeginRuntimeDownload`, `RuntimeDownloadSucceeded -> 1`, `RuntimeDownloadFailed -> 0`, `Process`) patched so all episodes (Seedway, Rocky Road, Sub Zero, Air, Stunt) open immediately without *"Calculating download"* both offline and with Wi-Fi enabled
 * **Toons.TV → FPS Settings:** `CChannelManager::OpenToons` redirected to `zb://fps`, intercepted by the launcher to open the native FPS settings screen
 
 ---
