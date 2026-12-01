@@ -9,7 +9,7 @@ Native **64-bit (`arm64-v8a`)**, **16 KB page-size aligned**, **offline & pay-to
 Don't know how GitHub works? Just tap a link below on your phone to download the ready-to-install APK:
 
 * **[Download Angry Birds Epic (`3.0.1` — `v1.1`, ~210 MB)](https://github.com/cukierbezsoli/angry-birds-android17-ports/releases/download/epic-v1.1/AngryBirdsEpic-Android17-arm64-v1.1.apk)**
-* **[Download Angry Birds Go! (`1.8.7` — `v1.0`, ~331 MB)](https://github.com/cukierbezsoli/angry-birds-android17-ports/releases/download/go-v1.0/AngryBirdsGo-1.8.7-Android17-arm64-v1.0.apk)**
+* **[Download Angry Birds Go! (`1.8.7` — `v1.1`, ~332 MB)](https://github.com/cukierbezsoli/angry-birds-android17-ports/releases/download/go-v1.1/AngryBirdsGo-1.8.7-Android17-arm64-v1.1.apk)**
 
 > **How to install:** Tap the downloaded `.apk` file on your Android phone, allow *"Install unknown apps"* if prompted, and open the game. Everything is self-contained (no OBB or extra files needed). You can also browse all versions on the **[Releases page](https://github.com/cukierbezsoli/angry-birds-android17-ports/releases)**.
 
